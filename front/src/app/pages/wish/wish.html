@@ -1,0 +1,33 @@
+<div class="container">
+
+
+    <div class="card mt-5">
+        <h3 class="card-header p3"> Wish Shop App</h3>
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Price</th>
+                        <th width="250px"></th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @for(product of products; track product.id){
+                    <tr>
+                        <td>{{product.name}}</td>
+                        <td>{{product.description}}</td>
+                        <td>{{product.price}} €</td>
+                        <td>
+                            <button class="btn btn-danger btn-sm" (click)="removeToWish(product.id!)">Remove To Wish</button>
+                        </td>
+                    </tr>                    
+                    }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

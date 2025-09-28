@@ -1,0 +1,46 @@
+
+<div class="container">
+
+
+    <div class="card mt-5">
+        <h3 class="card-header p3"> Contact Form</h3>
+        <div class="card-body">
+        <form [formGroup]="messageForm">
+            <div class="mt-2">
+                <label for="email">Email</label>
+                <input formControlName="email" type="text" name="email" class="form-control">
+            @if(messageForm.controls['email'].touched){
+                <div class="text-danger">
+                    @if(messageForm.controls['email'].errors?.['required']){
+                        <span>Champ requit</span>
+                    }
+                    @if(messageForm.controls['email'].errors?.['email']){
+                        <span>Email doit être valide</span>
+                    }
+                </div>
+            }
+            </div>
+            <div class="mt-2">
+                <label for="message">Message</label>
+                <textarea formControlName="message" type="text" rows="10" name="message" class="form-control"></textarea>
+            @if(messageForm.controls['message'].touched){
+                <div class="text-danger">
+                    @if(messageForm.controls['message'].errors?.['required']){
+                        <span>Champ requit</span>
+                    }
+                    @if(messageForm.controls['message'].errors?.['maxLength']){
+                        <span>text maximum 299 caractères</span>
+                    }
+                </div>
+            }
+            </div>
+            
+            <div class="mt-2">
+                <button class="btn btn-success" [disabled]="messageForm.invalid" (click)="submit()">Envoyer</button>
+            </div>
+        </form>           
+        </div>
+    </div>
+    <app-contact-modal [(modal)]="modal"></app-contact-modal>
+    
+</div>

@@ -1,0 +1,6 @@
+@Alten.eCommerce.Api_HostAddress = http://localhost:5096
+
+### GET {{Alten.eCommerce.Api_HostAddress}}/weatherforecast/
+### Accept: application/json
+
+###
